@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroVolt | Tech Volley Hackathon UKLO KOLORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary-blue: #0077B6; /* Сина */
+            --color-secondary-green: #4CAF50; /* Зелена */
+            --color-text: #333333;
+            --color-background-light: #F4F7F9;
+            --color-background-dark: #e0e0e0; 
+            --color-accent-red: #E74C3C; /* Додадена за копчето Купи */
+            --padding-section: 60px 0;
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.1); /* Посилна сенка */
+        }
+
+        /* ОСНОВНИ РЕСЕТИ */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--color-text);
+            line-height: 1.6;
+            /* scroll-behavior: smooth; е отстрането и заменето со JS */
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary-blue);
+            font-weight: 700; 
+        }
+        
+        /* Глобално стилизирање на икони за подобар изглед */
+        .icon-large {
+            color: var(--color-secondary-green);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        /* ОПШТИ СТИЛОВИ */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* --- НАВИГАЦИСКИ БАР СТИЛОВИ --- */
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            color: var(--color-primary-blue);
+            font-size: 1.6em; 
+            font-weight: 800; 
+            text-decoration: none;
+        }
+        
+        /* Стилизирање на иконата до логото */
+        nav .logo i {
+            color: var(--color-secondary-green);
+            margin-right: 5px;
+        }
+
+        nav .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--color-primary-blue);
+        }
+
+        /* Стилови за копчето Купи во навигација */
+        nav .nav-links a.buy-link {
+            color: var(--color-accent-red);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        nav .nav-links a.buy-link:hover {
+            color: #C0392B;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 0 15px;
+            color: var(--color-primary-blue);
+        }
+
+        /* --- ХЕРО СЕКЦИЈА --- */
+        #hero {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 100px 0;
+        }
+
+        #hero h1 {
+            color: white;
+            font-size: 3.2em; 
+            margin-bottom: 20px; 
+        }
+        
+        /* Главно CTA копче во Херо Секцијата */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-secondary-green);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px; 
+            font-weight: bold;
+            margin-top: 20px;
+            /* Подолга и мазна транзиција на hover */
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #45a049;
+            /* Поголем и мазен ефект */
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Специјален стил за копчето Купи */
+        #buy-button {
+            background-color: var(--color-accent-red);
+            margin-left: 15px;
+        }
+        
+        #buy-button:hover {
+             background-color: #C0392B;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            margin: 40px 0;
+            height: auto;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+        }
+
+        /* --- ФЛЕКС РЕДОВИ (Flex Rows) --- */
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            margin-top: 30px; 
+        }
+
+        .flex-row > div {
+            flex: 1 1 250px;
+            padding: 30px 20px; 
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center; 
+        }
+        
+        /* Специјален стил за блоковите во problem-resenie */
+        #problem-resenie .flex-row > div {
+            text-align: left;
+        }
+
+
+        .flex-row > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15); 
+        }
+
+        .flex-row > div a {
+            color: var(--color-primary-blue);
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        .flex-row > div a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Стилизирање на контактите */
+        .contact-info {
+            font-size: 1em; 
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* --- МОДАЛЕН ПРОЗОРЕЦ ЗА КУПУВАЊЕ (BUY MODAL) --- */
+        .modal {
+            display: none; /* Скриен по дифолт */
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6); 
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0}
+            to {opacity: 1}
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; /* 15% од горе и центрирано */
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%; 
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            text-align: center;
+            transform: scale(0.9);
+            animation: zoomIn 0.3s forwards;
+        }
+        
+        @keyframes zoomIn {
+            to {transform: scale(1);}
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-content h3 {
+            color: var(--color-accent-red);
+        }
+
+
+        /* --- СЕКЦИИ --- */
+        #problem-resenie, #kako-raboti, #vizija {
+            background-color: white;
+            padding: var(--padding-section); 
+        }
+
+        #beneficii {
+            background-color: var(--color-background-light);
+            padding: var(--padding-section); 
+        }
+
+        #tim {
+            background-color: var(--color-background-dark); 
+            padding: var(--padding-section); 
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 5px solid var(--color-secondary-green); 
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        
+        .footer-logo {
+            height: 40px; 
+            margin-right: 15px;
+            vertical-align: middle; 
+        }
+
+        /* --- Адаптивен Дизајн (Media Queries) --- */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.2em;
+            }
+            .flex-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .flex-row > div {
+                flex: 1 1 100%;
+                max-width: 90%; 
+            }
+
+            /* Hamburger Menu Logic */
+            nav .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 4px 4px rgba(0, 0, 0, 0.05);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 10px 0;
+            }
+
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            nav .nav-links a {
+                padding: 10px 20px;
+                border-bottom: 1px solid var(--color-background-light);
+                text-align: center; /* Центрирање на линковите */
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+
+            nav .nav-content {
+                justify-content: space-between;
+            }
+            
+            nav .logo {
+                padding-left: 0;
+            }
+        }
+
+        @media (min-width: 769px) {
+             /* Обезбедува дека nav-links се прикажуваат на десктоп */
+             nav .nav-links {
+                 display: flex !important;
+             }
+        }
+    </style>
+</head>
+<body>
+
+<div id="buyModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Достапно наскоро!</h3>
+    <p>Работиме напорно за да го донесеме HydroVolt на пазарот. Ве молиме, следете нѐ за најновите информации за лансирањето и пред-нарачките!</p>
+    <p style="font-style: italic;">Тимот на HydroVolt</p>
+  </div>
+</div>
+
+<nav>
+    <div class="nav-content">
+        <a href="#hero" class="logo"><i class="fas fa-plug"></i> HydroVolt</a>
+        
+        <button class="menu-toggle" aria-label="Toggle navigation" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navbarNav">
+            <a href="#problem-resenie">Проблемот</a>
+            <a href="#kako-raboti">Како Работи</a>
+            <a href="#beneficii">Бенефиции</a>
+            <a href="#vizija">Уникатност</a> 
+            <a href="#tim">Тимот</a>
+            <a href="#" class="buy-link" id="navBuyLink">Купи</a>
+        </div>
+    </div>
+</nav>
+
+<header id="hero">
+    <div class="container">
+        <h1>HydroVolt: Твојата Славина, Твојот Генератор.</h1>
+        <p>HydroVolt ја претвора кинетичката енергија на потрошената вода во чиста, складирана електрична енергија.</p>
+        
+        <figure> 
+            <img src="images/hydrovolt_render.webp" alt="HydroVolt уред прикачен на славина, 3D рендер" class="hero-image">
+            <figcaption style="font-style: italic; opacity: 0.8; margin-top: -20px; margin-bottom: 20px;">
+                Рендер на HydroVolt уредот за славина.
+            </figcaption>
+        </figure>
+
+        <a href="#kako-raboti" class="cta-button">ДОЗНАЈТЕ КАКО РАБОТИ <i class="fas fa-arrow-down"></i></a>
+        <a href="#" class="cta-button" id="buy-button">КУПИ СЕГА <i class="fas fa-bolt"></i></a>
+    </div>
+</header>
+
+<section id="problem-resenie" class="container">
+    <h2><i class="fas fa-exclamation-triangle icon-large"></i> Проблемот: Енергијата Која Се Троши</h2>
+    <div class="flex-row"> 
+        <div>
+            <h3>❌ Неискористена Кинетичка Енергија</h3>
+            <p>Секој пат кога користиме славина, огромна количина на кинетичка енергија од протокот на вода едноставно се троши во одводот. Ова е чиста, неискористена енергија која се губи, а која може да биде вреден извор на електрицитет.</p>
+        </div>
+        <div>
+            <h3>🌍 Зголемена Потреба за Децентрализација</h3>
+            <p>Зависноста од централни енергетски мрежи не е одржлива и е ранлива. На светот му се потребни мали, паметни и еколошки решенија за производство на енергија кои може да се имплементираат директно во домаќинствата и објектите (Децентрализација).</p>
+        </div>
+        <div>
+            <h3>✅ Нашето Решение: HydroVolt - Прво во Македонија!</h3>
+            <p>HydroVolt го претвора тој "отпад" (потрошената кинетичка енергија од протокот на вода) во складирана електрична енергија. Ние сме **единствениот локален проект** кој ја интегрира чистата енергија директно во домашната водоводна инфраструктура. Ние ја претвораме загубата во добивка.</p>
+        </div>
+    </div>
+</section>
+
+<section id="kako-raboti" class="container">
+    <h2><i class="fas fa-cogs icon-large"></i> Претвори го Протокот во Моќ: Три Едноставни Чекори</h2>
+    <div class="flex-row">
+        <div>
+            <h3>Чекор 1: Прикачи и Почни</h3>
+            <p>HydroVolt се навртува на секоја стандардна славина за помалку од 60 секунди. Не е потребен техничар или дополнителен алат.</p>
+        </div>
+        <div>
+            <h3>Чекор 2: Фаќање на Протокот</h3>
+            <p>Кинетичката енергија од протокот на водата ја активира паметно дизајнираната мини-турбина.</p>
+        </div>
+        <div>
+            <h3>Чекор 3: Складирање на Енергија</h3>
+            <p>Мини-генераторот ја претвора енергијата во електрицитет, кој се складира во интегрирана литиумска батерија (Проценето: 1000 mAh).</p>
+        </div>
+    </div>
+</section>
+
+<section id="beneficii" class="container">
+    <h2><i class="fas fa-hand-holding-usd icon-large"></i> HydroVolt Влијание: Зелено, Паметно, Економично.</h2>
+    <div class="flex-row">
+        <div>
+            <h3>🌿 Чиста Енергија</h3>
+            <p>Го користиме веќе потрошениот ресурс – протокот на вода – за да генерираме чиста, зелена електрична енергија.</p>
+        </div>
+        <div>
+            <h3>💰 Финансиска Заштеда</h3>
+            <p>Складираната енергија може да се користи за напојување на мали уреди, намалувајќи ја вашата зависност од скапа мрежна струја.</p>
+        </div>
+        <div>
+            <h3>🧠 Паметен Мониторинг</h3>
+            <p>Уредот е опремен со паметен чип за следење на произведената енергија, со можност за поврзување со апликација.</p>
+        </div>
+    </div>
+</section>
+
+<section id="vizija" class="container">
+    <h2><i class="fas fa-rocket icon-large"></i> Уникатност и Визија: Први на Пазарот</h2> 
+    <p style="font-size: 1.2em; font-weight: bold; color: var(--color-secondary-green);">
+        HydroVolt е првиот систем од ваков вид во земјата.
+    </p>
+    <p>Нашата иновација овозможува **децентрализирано производство на енергија**, интегрирајќи ја циркуларната економија во секојдневниот живот.</p>
+    <p><strong>Визија за Иднината:</strong> Веќе развиваме планови за искористување на кинетичката енергија од други извори на протоци: генератори во одводните цевки и паметни плочки за јавни објекти.</p>
+</section>
+
+<section id="tim" class="container">
+    <h2><i class="fas fa-users icon-large"></i> Тимот зад HydroVolt</h2>
+    <div class="flex-row">
+        <div>
+            <h3>Димитар Митревски</h3>
+            <p>Проект Менаџер</p>
+            <p class="contact-info">
+                <a href="tel:+38975423216" aria-label="Јавете се на Димитар Митревски">📞 +389 75 423 216</a><br>
+            </p>
+        </div>
+        <div>
+            <h3>Давид Чурановски</h3>
+            <p>Хардверски Инженер</p>
+             <p class="contact-info">
+                <a href="tel:+38971444086" aria-label="Јавете се на Давид Чурановски">📞 +389 71 444 086</a><br>
+            </p>
+        </div>
+        <div>
+            <h3>Никола Саздовски</h3>
+            <p>Инженер за Прототипирање и Развој</p>
+             <p class="contact-info">
+                <a href="tel:+38970733025" aria-label="Јавете се на Никола Саздовски">📞 +389 70 733 025</a><br>
+            </p>
+        </div>
+        <div>
+            <h3>Стефан Наумчевски</h3>
+            <p>UX/UI Дизајнер</p>
+             <p class="contact-info">
+                <a href="tel:+38979222723" aria-label="Јавете се на Стефан Наумчевски">📞 +389 79 222 723</a><br>
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>
+            <img src="images/logo.png" alt="Tech Volley Hackathon Logo" class="footer-logo" role="presentation">
+            &copy; 2025 HydroVolt. Произведено од Tech Volley за УКЛО КОЛОРС Hackathon 2025.
+        </p>
+        <p>Контакт: <a href="mailto:hydrovolt.mk@gmail.com">📧 hydrovolt.mk@gmail.com</a></p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navBar = document.getElementById('navbarNav');
+        const buyModal = document.getElementById('buyModal');
+        const buyButtons = document.querySelectorAll('#buy-button, #navBuyLink');
+        const closeBtn = document.querySelector('.close-btn');
+
+        // --- ФУНКЦИЈА ЗА МА ЗНО СКРОЛАЊЕ (SMOOTH SCROLL) ---
+        function smoothScroll(target) {
+            const targetElement = document.querySelector(target);
+            if (targetElement) {
+                // Користи window.scrollTo со smooth behavior за мазно скролање
+                window.scrollTo({
+                    // Одземаме 70px за навигаторот да не ја покрие секцијата
+                    top: targetElement.offsetTop - 70, 
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // --- ЛОГИКА ЗА НАВИГАЦИЈА (HAMBURGER MENU & SCROLL) ---
+        
+        menuToggle.addEventListener('click', function() {
+            navBar.classList.toggle('active');
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+            menuToggle.setAttribute('aria-expanded', !isExpanded);
+        });
+
+        // Аплицирај smoothScroll за сите навигациски линкови (почнуваат со #)
+        const allScrollLinks = document.querySelectorAll('a[href^="#"]'); 
+        allScrollLinks.forEach(link => {
+            // Осигурај се дека не е линкот за Купи
+            if (link.id !== 'navBuyLink') {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault(); // Забрани стандардно скокање
+                    
+                    const targetId = this.getAttribute('href');
+                    smoothScroll(targetId); // Повикај ја JS функцијата
+                    
+                    // Затвори го менито по клик (за мобилен)
+                    if (navBar.classList.contains('active')) {
+                        navBar.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+        
+        // --- ЛОГИКА ЗА МОДАЛЕН ПРОЗОРЕЦ (BUY MODAL) ---
+        
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function(event) {
+                event.preventDefault(); 
+                buyModal.style.display = 'block';
+                if (navBar.classList.contains('active')) {
+                    navBar.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', function() {
+            buyModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target == buyModal) {
+                buyModal.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
